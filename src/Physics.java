@@ -9,11 +9,11 @@ public class Physics {
 
     int ticksElapsed = 0;
 
-    private final static int ONE_SECOND = 1000;
+    private final static int ONE_SECOND = 1000; // ms
     private final static int FPS = 60;
     private final static int FRAME_TIME = ONE_SECOND / FPS; // milliseconds
 
-    private final static double DT = 0.002; // seconds
+    private final static double DT = 4 * Units.h;
 
     private ArrayList<TickListener> tickListeners = new ArrayList<>();
 
@@ -25,8 +25,8 @@ public class Physics {
         return A.dir(B).scale(k * delta_x);
     }
 
-    Vector2D coloumb(double k, Particle A, Particle B){
-        return A.sub(B).scale(k * A.getCharge() * B.getCharge() / A.distance(B));
+    Vector2D coulomb(Particle A, Particle B){
+        return B.dir(A).scale(K * A.getCharge() * B.getCharge() / A.distanceSq(B));
     }
 
     Vector2D gravity(Particle A, Particle B){
@@ -34,12 +34,16 @@ public class Physics {
     }
 
     void runTimeStep() {
+        ticksElapsed++;
+        System.out.println(ticksElapsed * (4 * Units.h) / Units.day);
         for (Particle pa : particles) {
             pa.resetForce();
             for(Particle pb: particles) {
                 if(pa != pb) {
-                    Vector2D cForce = coulomb(pa, pb).scale(DT);
-                    pa.addForce(cForce);
+//                    Vector2D cForce = coulomb(pa, pb).scale(DT);
+//                    pa.addForce(cForce);
+                    Vector2D gForce = gravity(pa, pb);
+                    pa.addForce((gForce));
                 }
             }
         }

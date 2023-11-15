@@ -44,7 +44,6 @@ public class Vector2D
         return x;
     }
 
-
     /**
      * Value on the y axis
      * @return The value of the y axis

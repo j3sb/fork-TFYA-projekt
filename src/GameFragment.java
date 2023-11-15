@@ -2,7 +2,14 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class GameFragment extends JComponent {
+public class GameFragment extends JComponent implements TickListener {
+    ArrayList<Drawable> drawables = new ArrayList<>();
+    Physics physics = new Physics();
+
+    GameFragment(){
+        physics.addTickListener(this);
+        physics.start();
+    }
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -18,7 +25,20 @@ public class GameFragment extends JComponent {
 
         // draw mostly particles
         for(Drawable drawable: drawables) {
-            drawable.draw(g);
+            drawable.draw(g, size);
         }
+    }
+
+    @Override public void notifyTick() {
+        repaint();
+    }
+
+    public void addParticle(Particle p){
+        addDrawable(p);
+        physics.addParticle(p);
+    }
+
+    public void addDrawable(Drawable d){
+        drawables.add(d);
     }
 }

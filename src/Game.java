@@ -7,23 +7,16 @@ public class Game extends JFrame {
 
     public Game() {
         setTitle("Whack A Mole");
-        setResizable(false);
+        setResizable(true);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setBounds(100, 100, 608, 720);
 
-        JPanel contentPane = new JPanel();
+        GameFragment gameFragment = new GameFragment();
 
-        contentPane.setBackground(new Color(229, 0, 255));
-        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-        contentPane.setLayout(null);
+        // earth
+        gameFragment.addParticle(new Particle(0 * Units.m, 0 * Units.m, -1 * Units.C, 5.972e24 * Units.kg, new Vector2D(0 * Units.m / Units.s, 0 * Units.m / Units.s), 50 * Units.m, new Color(255, 10, 255)));
+        // moon
+        gameFragment.addParticle(new Particle(0 * Units.m, -384400 * Units.km, 1 * Units.C, 7.348e22 * Units.kg, new Vector2D(1022 * Units.m / Units.s,0 * Units.m / Units.s), 30 * Units.m, new Color(5, 100, 255)));
 
-        setContentPane(contentPane);
-
-        panel = new JPanel(); //initialise the object
-        panel.setBackground(new Color(28, 113, 255));
-        panel.setBounds(32, 105, 535, 546);
-        panel.setLayout(null);
-
-        contentPane.add(panel);
+        this.add(gameFragment);
     }
 }

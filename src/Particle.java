@@ -18,7 +18,8 @@ public class Particle extends Point2D implements Drawable {
         this.force = new Vector2D(0, 0);
     }
 
-    void draw(final Graphics g){
+    @Override
+    public void draw(final Graphics g, Dimension screen_dim){
         g.setColor(color);
         g.fillOval((int)(x * Units.scale + screen_dim.width / 2), (int)(y * Units.scale + screen_dim.height / 2), size, size);
     }
@@ -37,11 +38,33 @@ public class Particle extends Point2D implements Drawable {
         return charge;
     }
 
-    double getWeight(){
-        return weight;
+    double getMass(){
+        return mass;
     }
+
+    Vector2D getVelocity(){return velocity;}
 
     double getSize(){
         return size;
+    }
+
+    Vector2D getForce() {
+        return force;
+    }
+
+    void setVelocity(Vector2D v) {
+        velocity = v;
+    }
+
+    void addVelocity(Vector2D v) {
+        velocity.add(v);
+    }
+
+    void resetForce(){
+        force.scale(0);
+    }
+
+    void addForce(final Vector2D f){
+        force.add(f);
     }
 }
