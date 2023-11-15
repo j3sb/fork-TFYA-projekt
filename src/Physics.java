@@ -4,7 +4,10 @@ import java.util.ArrayList;
 
 public class Physics {
 
-    final double K = 1 / (4 * Math.PI *  8.8541878128*10e-12);
+    final double K = 1 / (4 * Math.PI *  8.8541878128e-12);
+    final double G = 6.674e-11 * Units.m * Units.m * Units.m / Units.kg / Units.s / Units.s;
+
+    int ticksElapsed = 0;
 
     private final static int ONE_SECOND = 1000;
     private final static int FPS = 60;
@@ -24,6 +27,10 @@ public class Physics {
 
     Vector2D coloumb(double k, Particle A, Particle B){
         return A.sub(B).scale(k * A.getCharge() * B.getCharge() / A.distance(B));
+    }
+
+    Vector2D gravity(Particle A, Particle B){
+        return A.dir(B).scale(G * A.getMass() * B.getMass() / A.distanceSq(B));
     }
 
     void runTimeStep() {
