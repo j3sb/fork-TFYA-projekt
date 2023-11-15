@@ -1,4 +1,4 @@
-/**
+    /**
  * Generic class that holds x and y coordinates
  * @author jonas
  * @since 1.0
@@ -44,6 +44,7 @@ public class Vector2D
         return x;
     }
 
+
     /**
      * Value on the y axis
      * @return The value of the y axis
@@ -59,10 +60,7 @@ public class Vector2D
     public Vector2D scale(final double factor){
         x *= factor;
         y *= factor;
+
         return this;
     }
-
-//    public Vector2D cross(final Vector2D o){
-//        return new Vector2D(getX() * o.getY() - getY() - o.getX(), getY() - o.getX())
-//    }
 }
