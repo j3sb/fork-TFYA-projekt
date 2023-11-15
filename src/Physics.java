@@ -13,7 +13,7 @@ public class Physics {
     private final static int FPS = 60;
     private final static int FRAME_TIME = ONE_SECOND / FPS; // milliseconds
 
-    private final static double DT = 4 * Units.h;
+    private final static double DT = 1 * Units.h;
 
     private ArrayList<TickListener> tickListeners = new ArrayList<>();
 

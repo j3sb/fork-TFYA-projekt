@@ -12,10 +12,13 @@ public class Game extends JFrame {
 
         GameFragment gameFragment = new GameFragment();
 
+
+        //sun
+        gameFragment.addParticle(new Particle(0 * Units.m, 1000000 * Units.km, -1 * Units.C, 1.972e26 * Units.kg, new Vector2D(0 * Units.m / Units.s, 0 * Units.m / Units.s), 50 * Units.m, new Color(255, 255, 10)));
         // earth
-        gameFragment.addParticle(new Particle(0 * Units.m, 0 * Units.m, -1 * Units.C, 5.972e24 * Units.kg, new Vector2D(0 * Units.m / Units.s, 0 * Units.m / Units.s), 50 * Units.m, new Color(255, 10, 255)));
+        gameFragment.addParticle(new Particle(0 * Units.m, 0 * Units.m, -1 * Units.C, 5.972e24 * Units.kg, new Vector2D(-3000 * Units.m / Units.s, 0 * Units.m / Units.s), 50 * Units.m, new Color(255, 10, 255)));
         // moon
-        gameFragment.addParticle(new Particle(0 * Units.m, -384400 * Units.km, 1 * Units.C, 7.348e22 * Units.kg, new Vector2D(1022 * Units.m / Units.s,0 * Units.m / Units.s), 30 * Units.m, new Color(5, 100, 255)));
+        gameFragment.addParticle(new Particle(0 * Units.m, -384400 * Units.km, 1 * Units.C, 7.348e22 * Units.kg, new Vector2D(2022 * Units.m / Units.s,0 * Units.m / Units.s), 30 * Units.m, new Color(5, 100, 255)));
 
         this.add(gameFragment);
     }
