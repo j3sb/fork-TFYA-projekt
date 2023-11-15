@@ -1,0 +1,20 @@
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
+
+public class Game extends JFrame {
+    public Game() {
+        setTitle("Whack A Mole");
+        setResizable(false);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 608, 720);
+
+        JPanel contentPane = new JPanel();
+
+        contentPane.setBackground(new Color(0, 51, 0));
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+        contentPane.setLayout(null);
+
+        setContentPane(contentPane);
+    }
+}
