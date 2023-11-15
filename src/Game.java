@@ -13,14 +13,14 @@ public class Game extends JFrame {
 
         JPanel contentPane = new JPanel();
 
-        contentPane.setBackground(new Color(0, 51, 0));
+        contentPane.setBackground(new Color(229, 0, 255));
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         contentPane.setLayout(null);
 
         setContentPane(contentPane);
 
         panel = new JPanel(); //initialise the object
-        panel.setBackground(new Color(0, 102, 0));
+        panel.setBackground(new Color(28, 113, 255));
         panel.setBounds(32, 105, 535, 546);
         panel.setLayout(null);
 
