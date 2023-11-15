@@ -12,7 +12,8 @@ public class Point2D extends java.awt.geom.Point2D.Double {
         return (int) y;
     }
 
-    Vector2D sub(Point2D o){
-        return new Vector2D(getX() - o.getX(), getY() - o.getY());
+    // return the vector from self to o
+    Vector2D dir(Point2D o){
+        return new Vector2D(o.getX() - getX(), o.getY() - getY()).normalize();
     }
 }

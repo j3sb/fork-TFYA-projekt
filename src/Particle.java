@@ -1,8 +1,10 @@
 import java.awt.*;
 
-public class Particle extends Point2D {
+public class Particle extends Point2D implements Drawable {
     private double charge;
-    private double weight;
+    private Vector2D force;
+    private double mass;
+    private Vector2D velocity;
     private int size;
     private Color color;
 
@@ -12,6 +14,7 @@ public class Particle extends Point2D {
         this.weight = weight;
         this.size = size;
         this.color = color;
+        this.force = new Vector2D(0, 0);
     }
 
     void draw(final Graphics g){

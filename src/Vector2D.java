@@ -63,4 +63,18 @@ public class Vector2D
 
         return this;
     }
+
+    public Vector2D normalize() {
+        return scale(1/magnitude());
+    }
+
+    public double magnitude() {
+        return Math.sqrt(x*x + y*y);
+    }
+
+    public Vector2D add(Vector2D o){
+        x += o.x;
+        y += o.y;
+        return this;
+    }
 }
