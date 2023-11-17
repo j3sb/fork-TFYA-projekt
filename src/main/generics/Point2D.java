@@ -1,3 +1,5 @@
+package main.generics;
+
 public class Point2D extends java.awt.geom.Point2D.Double {
 
     public Point2D(double x, double y) {
@@ -13,7 +15,7 @@ public class Point2D extends java.awt.geom.Point2D.Double {
     }
 
     // return the vector from self to o
-    Vector2D dir(Point2D o){
+    public Vector2D dir(Point2D o){
         return new Vector2D(o.getX() - getX(), o.getY() - getY()).normalize();
     }
 }

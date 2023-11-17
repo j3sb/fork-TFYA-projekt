@@ -1,3 +1,9 @@
+package main;
+
+import main.generics.Point2D;
+import main.generics.Units;
+import main.generics.Vector2D;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
@@ -35,12 +41,11 @@ public class Physics {
 
     void runTimeStep() {
         ticksElapsed++;
-        System.out.println(ticksElapsed * (4 * Units.h) / Units.day);
         for (Particle pa : particles) {
             pa.resetForce();
             for(Particle pb: particles) {
                 if(pa != pb) {
-//                    Vector2D cForce = coulomb(pa, pb).scale(DT);
+//                    main.generics.Vector2D cForce = coulomb(pa, pb).scale(DT);
 //                    pa.addForce(cForce);
                     Vector2D gForce = gravity(pa, pb);
                     pa.addForce((gForce));
@@ -82,7 +87,7 @@ public class Physics {
     }
 
 
-//    Vector2D lorentz(Particle A, Vector2D B){
+//    main.generics.Vector2D lorentz(main.Particle A, main.generics.Vector2D B){
 //        return A.cross(B).scale(A.getCharge());
 //    }
 }

@@ -1,4 +1,6 @@
-    /**
+package main.generics;
+
+/**
  * Generic class that holds x and y coordinates
  * @author jonas
  * @since 1.0
@@ -14,7 +16,7 @@ public class Vector2D
      * @return String that defines the object
      */
     @Override public String toString() {
-        return "Vector2D{" + "x=" + x + ", y=" + y + '}';
+        return "main.generics.Vector2D{" + "x=" + x + ", y=" + y + '}';
     }
 
     /**

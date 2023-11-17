@@ -1,3 +1,11 @@
+package main;
+
+import main.generics.Point2D;
+import main.generics.Units;
+import main.generics.Vector2D;
+import main.window.Camera;
+import main.window.Drawable;
+
 import java.awt.*;
 
 public class Particle extends Point2D implements Drawable {
@@ -8,7 +16,7 @@ public class Particle extends Point2D implements Drawable {
     private int size;
     private Color color;
 
-    Particle(double x, double y, double charge, double mass, Vector2D velocity, double size, Color color){
+    public Particle(double x, double y, double charge, double mass, Vector2D velocity, double size, Color color){
         super(x, y);
         this.charge = charge;
         this.velocity = velocity;
@@ -19,9 +27,10 @@ public class Particle extends Point2D implements Drawable {
     }
 
     @Override
-    public void draw(final Graphics g, Dimension screen_dim){
+    public void draw(final Graphics g, Dimension screen_dim, Camera camera){
+        Vector2D relative_pos = camera.getRelativePos(new Vector2D(x * Units.scale, y * Units.scale), screen_dim.getHeight() / screen_dim.getWidth());
         g.setColor(color);
-        g.fillOval((int)(x * Units.scale + screen_dim.width / 2), (int)(y * Units.scale + screen_dim.height / 2), size, size);
+        g.fillOval((int) (relative_pos.getX() / camera.getZoom()), (int)(relative_pos.getY() / camera.getZoom()), (int)(size / camera.getZoom()), (int)(size / camera.getZoom()));
     }
 
     void updatePosition(double DT){
