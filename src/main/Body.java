@@ -33,7 +33,7 @@ public class Body extends Particle {
         gg.rotate(angle, relative_pos.getX() / camera.getZoom() + center_of_gravity.getX(), relative_pos.getY() / camera.getZoom() + center_of_gravity.getY());
         gg.fillRect((int) (relative_pos.getX() / camera.getZoom()), (int) (relative_pos.getY() / camera.getZoom()), (int) (size / camera.getZoom()), (int) (size / camera.getZoom()));
         gg.dispose();
-        System.out.println("drawing body at " + relative_pos);
+//        System.out.println("drawing body at " + relative_pos);
     }
 
     public void addTorque(final double t) {
