@@ -1,5 +1,6 @@
 package main.window;
 
+import main.Body;
 import main.Particle;
 import main.Physics;
 import main.TickListener;
@@ -54,6 +55,10 @@ public class GameFragment extends JComponent implements TickListener, MouseListe
     public void addParticle(Particle p){
         addDrawable(p);
         physics.addParticle(p);
+    }
+    public void addBody(Body b){
+        addDrawable(b);
+        physics.addParticle(b);
     }
 
     public void addDrawable(main.window.Drawable d){

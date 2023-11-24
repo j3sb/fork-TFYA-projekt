@@ -24,6 +24,7 @@ public class Physics {
     private ArrayList<TickListener> tickListeners = new ArrayList<>();
 
     private ArrayList<Particle> particles = new ArrayList<>();
+    private ArrayList<Body> bodies = new ArrayList<>();
 
     Vector2D spring(double k, double x0, Point2D A, Point2D B){
         double delta_x = x0 - A.distance(B);
@@ -52,6 +53,11 @@ public class Physics {
                 }
             }
         }
+
+//        for(Body b: bodies){
+//            b.resetTroque();
+//            // for each non central force
+//        }
 
         // apply spring forces
 
@@ -84,6 +90,10 @@ public class Physics {
 
     public void addParticle(Particle p){
         particles.add(p);
+    }
+    public void addBody(Body b){
+        particles.add(b);
+        bodies.add(b);
     }
 
 

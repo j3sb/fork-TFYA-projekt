@@ -3,13 +3,13 @@ package main.generics;
 public class Units {
     // time
     final static public double s = 1.0;
-    final static public double ms = s/1000;
-    final static public double min = s*60;
-    final static public double h = min*60;
-    final static public double day = h*24;
-    final static public double week = day*7;
-    final static public double month = day*30;
-    final static public double year = day*365;
+    final static public double ms = s / 1000;
+    final static public double min = s * 60;
+    final static public double h = min * 60;
+    final static public double day = h * 24;
+    final static public double week = day * 7;
+    final static public double month = day * 30;
+    final static public double year = day * 365;
 
     // distance
     final static public double m = 1.0;
@@ -25,4 +25,7 @@ public class Units {
 
     // electrical charge
     final static public double C = 1;
+
+    // angle
+    final static public double rad = 1;
 }

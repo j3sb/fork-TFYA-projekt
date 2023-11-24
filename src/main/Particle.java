@@ -9,12 +9,12 @@ import main.window.Drawable;
 import java.awt.*;
 
 public class Particle extends Point2D implements Drawable {
-    private double charge;
-    private Vector2D force;
-    private double mass;
-    private Vector2D velocity;
-    private int size;
-    private Color color;
+    protected double charge;
+    protected Vector2D force;
+    protected double mass;
+    protected Vector2D velocity;
+    protected int size;
+    protected Color color;
 
     public Particle(double x, double y, double charge, double mass, Vector2D velocity, double size, Color color){
         super(x, y);
@@ -39,8 +39,8 @@ public class Particle extends Point2D implements Drawable {
         Vector2D acceleration = force.scale(1 / mass);
         addVelocity(acceleration.scale(DT));
 
-//        System.out.println("pos " + x + "," + y);
-//        System.out.println("vel " + velocity.getX() + "," + velocity.getY() + " mag " + velocity.magnitude());
+        System.out.println("pos " + x + "," + y);
+        System.out.println("vel " + velocity.getX() + "," + velocity.getY() + " mag " + velocity.magnitude());
     }
 
     double getCharge(){
@@ -76,4 +76,5 @@ public class Particle extends Point2D implements Drawable {
     void addForce(final Vector2D f){
         force.add(f);
     }
+
 }
