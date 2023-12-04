@@ -47,7 +47,7 @@ public class Physics {
      * returns the coulomb force on particle A, by particle B
      */
     Vector2D coulomb(Particle A, Particle B){
-        // B.dir(A) returns a normalized vector, which is then scaled by the force between the particles.
+        // B.dir(A) returns a normalized vector, pointing in the direction of the force, which is then scaled by the force between the particles.
         return B.dir(A).scale(K * A.getCharge() * B.getCharge() / A.distanceSq(B));
     }
 
