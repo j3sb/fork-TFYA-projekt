@@ -4,8 +4,11 @@ import main.window.Game;
 
 import java.awt.*;
 
-// Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
-// then press Enter. You can now see whitespace characters in your code.
+// Physics class contains functions to calculate the force to be applied to a particle.
+// Particle class contains the particle and some methods for the particle, including parts of the leapfrog algorithm.
+// Vector2D class for vectors
+// Game class contains the setup for the simulation
+// Units class is incomplete but contains units for easier input of data for particles
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello and welcome!");

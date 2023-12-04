@@ -13,18 +13,25 @@ public class Units {
 
     // distance
     final static public double m = 1.0;
+    final static public double fm = m * 1e-12; // 1e-15 in reality
     final static public double mm = m / 1000;
     final static public double km = m * 1000;
     // screen space scaling
-    final static public double scale = m / (3844 * Units.km); // 1 pixel
+    //final static public double scale = m / (3844 * Units.km); // 1 pixel
+    //final static public double scale = m; // 1 pixel
+    final static public double scale = 1.0 / fm; // 1 pixel
 
     // mass
     final static public double kg = 1.0;
     final static public double g = kg / 1000;
     final static public double t = kg * 1000;
 
+    // electrical current
+    final static public double A = 1.0;
+
     // electrical charge
-    final static public double C = 1;
+    final static public double C = A * s;
+    final static public double ev = 1.60217663e-19 * C;
 
     // angle
     final static public double rad = 1;

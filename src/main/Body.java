@@ -6,6 +6,8 @@ import main.window.Camera;
 
 import java.awt.*;
 
+// Ignore this file for the peer review
+
 public class Body extends Particle {
     protected double angle;
     protected double angular_velocity;
@@ -24,8 +26,6 @@ public class Body extends Particle {
 
     @Override
     public void draw(final Graphics g, Dimension screen_dim, Camera camera) {
-
-
         Vector2D relative_pos = camera.getRelativePos(new Vector2D(x * Units.scale, y * Units.scale), screen_dim.getHeight() / screen_dim.getWidth());
         g.setColor(color);
 

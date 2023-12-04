@@ -33,6 +33,9 @@ public class Particle extends Point2D implements Drawable {
         g.fillOval((int) (relative_pos.getX() / camera.getZoom()), (int)(relative_pos.getY() / camera.getZoom()), (int)(size / camera.getZoom()), (int)(size / camera.getZoom()));
     }
 
+    /**
+     * update velocity and position according to the leapfrog algorithm
+     * */
     void updatePosition(double DT){
         x += velocity.getX() * DT;
         y += velocity.getY() * DT;

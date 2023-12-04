@@ -2,6 +2,7 @@ package main.generics;
 
 /**
  * Generic class that holds x and y coordinates
+ * Peer review: This class needs to be refactored, so don't think about it too much.
  * @author jonas
  * @since 1.0
  */
@@ -65,14 +66,24 @@ public class Vector2D
         return this;
     }
 
+    /**
+     * return and normalize this vector
+     * */
     public Vector2D normalize() {
         return scale(1/magnitude());
     }
 
+    /**
+     * return the magnitude of this vector
+     * */
     public double magnitude() {
         return Math.sqrt(x*x + y*y);
     }
 
+
+    /**
+     * add another vector to this and return it
+     */
     public Vector2D add(Vector2D o){
         x += o.x;
         y += o.y;
