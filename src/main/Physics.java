@@ -24,7 +24,8 @@ public class Physics {
     private final static int FRAME_TIME = ONE_SECOND / FPS; // milliseconds
 
     // Real world duration of each tick
-    private final static double DT = 1e-12 * Units.s;
+    // private final static double DT = 1e-12 * Units.s;
+    private final static double DT = 1e-18 * Units.s;
 
     // List of objects observing when a tick occurs
     private ArrayList<TickListener> tickListeners = new ArrayList<>();
@@ -60,19 +61,25 @@ public class Physics {
      */
     void runTimeStep() {
         ticksElapsed++; // debug
+
+        // update position and velocity for each particle
+        for(Particle p: particles){
+            p.updatePosition(DT);
+        }
+
         for (Particle pa : particles) {
             // Reset force before applying new forces.
             pa.resetForce();
             // for each other particle, add the forces between that particle and pa
             for(Particle pb: particles) {
                 if(pa != pb) {
-                    // Apply coulomb force, scale the vector by DT in accordance with the leapfrog algorithm
-                    Vector2D cForce = coulomb(pa, pb).scale(DT);
+                    // Apply coulomb force
+                    Vector2D cForce = coulomb(pa, pb);
                     pa.addForce(cForce);
-                    /*
-                    Vector2D gForce = coulomb(pa, pb);
-                    pa.addForce((gForce));
-                    */
+
+                    //Vector2D gForce = gravity(pa, pb);
+                    //pa.addForce((gForce));
+
                 }
             }
         }
@@ -86,7 +93,8 @@ public class Physics {
 
         // update position and velocity for each particle
         for(Particle p: particles){
-            p.updatePosition(DT);
+
+            p.updateVelocity(DT);
         }
 
         // Notify all tick listeners

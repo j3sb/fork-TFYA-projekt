@@ -39,11 +39,15 @@ public class Particle extends Point2D implements Drawable {
     void updatePosition(double DT){
         x += velocity.getX() * DT;
         y += velocity.getY() * DT;
-        Vector2D acceleration = force.scale(1 / mass);
-        addVelocity(acceleration.scale(DT));
+
 
 //        System.out.println("pos " + x + "," + y);
 //        System.out.println("vel " + velocity.getX() + "," + velocity.getY() + " mag " + velocity.magnitude());
+    }
+
+    void updateVelocity(double DT){
+        Vector2D acceleration = force.scale(1 / mass);
+        addVelocity(acceleration.scale(DT));
     }
 
     double getCharge(){
