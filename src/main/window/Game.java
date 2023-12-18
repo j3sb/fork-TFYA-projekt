@@ -1,6 +1,5 @@
 package main.window;
 
-import main.Body;
 import main.Particle;
 import main.generics.Units;
 import main.generics.Vector2D;
@@ -25,8 +24,8 @@ public class Game extends JFrame {
         // negatively charged particle
 
         gameFragment.addParticle(new Particle(
-                0 * Units.fm,
-                -100 * Units.fm,
+                0 * Units.pm,
+                -100 * Units.pm,
                 -1 * Units.ev,
                 1e-31 * Units.kg,
                 //new Vector2D(1.4995e6 * Units.m / Units.s, 4.2e6 * Units.m / Units.s),
@@ -35,8 +34,8 @@ public class Game extends JFrame {
 
         // positive
         gameFragment.addParticle(new Particle(
-                0 * Units.fm,
-                0 * Units.fm,
+                0 * Units.pm,
+                0 * Units.pm,
                 1 * Units.ev,
                 1e-31 * Units.kg,
                 new Vector2D(-3.5e6 * Units.m / Units.s, 0 * Units.m / Units.s),

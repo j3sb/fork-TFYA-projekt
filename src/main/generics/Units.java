@@ -13,13 +13,13 @@ public class Units {
 
     // distance
     final static public double m = 1.0;
-    final static public double fm = m * 1e-12; // 1e-15 in reality
+    final static public double pm = m * 1e-12; // 1e-15 in reality
     final static public double mm = m / 1000;
     final static public double km = m * 1000;
     // screen space scaling
     //final static public double scale = m / (3844 * Units.km); // 1 pixel
     //final static public double scale = m; // 1 pixel
-    final static public double scale = 1.0 / fm; // 1 pixel
+    final static public double scale = 1.0 / pm; // 1 pixel
 
     // mass
     final static public double kg = 1.0;
